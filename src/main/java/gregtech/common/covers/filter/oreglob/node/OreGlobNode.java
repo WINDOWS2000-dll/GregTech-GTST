@@ -6,7 +6,9 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Syntax tree representation of ore expression.
  */
-public abstract class OreGlobNode {
+public abstract sealed class OreGlobNode
+                              permits AnyCharNode, BranchNode, EmptyNode, ErrorNode, EverythingNode, GroupNode,
+                              MatchNode {
 
     @Nullable
     private OreGlobNode next;
@@ -15,7 +17,6 @@ public abstract class OreGlobNode {
     @Nullable
     private MatchDescription descriptionCache;
 
-    // package-private constructor to prevent inheritance from outside
     OreGlobNode() {}
 
     @Nullable

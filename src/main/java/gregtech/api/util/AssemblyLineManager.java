@@ -202,7 +202,7 @@ public final class AssemblyLineManager {
                     .inputs(first)
                     .notConsumable(second)
                     .outputs(output)
-                    .duration(DURATION).EUt(EUT).build().getResult();
+                    .duration(DURATION).EUt(EUT).build().result();
         }
 
         @Nullable
@@ -220,7 +220,7 @@ public final class AssemblyLineManager {
                             .notConsumable(copiedStick)
                             .outputs(resultStick)
                             .duration(DURATION).EUt(EUT)
-                            .build().getResult());
+                            .build().result());
         }
     }
 }

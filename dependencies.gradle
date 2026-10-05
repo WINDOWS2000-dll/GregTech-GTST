@@ -35,23 +35,17 @@ dependencies {
     modApi("curse.maven:key-binding-patch-928895:5951859")
     compileOnly("CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.700")
     // AE2 Unofficial Extended Life - dev-namespace jar (own maven, already MCP-named), same
-    // reasoning as ModularUI/GroovyScript above.
-    modApi("appeng:ae2-uel:v0.56.7")
+    modApi("appeng:ae2-uel:v0.56.7") { transitive = false }
+
+    modApi("curse.maven:had-enough-items-557549:8934963")
+
+    modApi("curse.maven:the-one-probe-community-edition-885670:8896757")
 
     modApi("curse.maven:fugue-1005815:8878028") { transitive = false }
     modApi("curse.maven:ctm-267602:2915363") // CTM 1.0.2.31
 
     shadow("org.jgrapht:jgrapht-core:1.4.0")
-    // shadow {} feeds compileClasspath but not runtimeClasspath (by design - in a packaged build
-    // the relocated classes bundled into shadowJar serve that role at runtime). runClient runs
-    // straight from build/classes/java/main though, never touching the shadowJar, so PipeNet code
-    // using org.jgrapht.* would throw NoClassDefFoundError at runtime in dev mode without this.
-    // A plain runtimeOnly duplicate (rather than wiring sourceSets.main.runtimeClasspath to
-    // configurations.shadow directly) avoids "Cannot mutate the dependencies of configuration
-    // ':clientExtra' after ... ':minecraft' was resolved" - referencing configurations.shadow
-    // anywhere in build.gradle's configuration phase (sourceSets block, afterEvaluate, even a
-    // deferred doFirst) reliably triggers that error; a completely independent, standard
-    // runtimeOnly dependency declaration does not.
+
     runtimeOnly("org.jgrapht:jgrapht-core:1.4.0")
 
     // Non-published dependencies
@@ -80,18 +74,6 @@ dependencies {
     // Note: Alfheim / Nothirium / Vintagium / OptiFine / IE / EnderIO / etc. soft integrations are NOT declared
     // as Maven dependencies - this project maintains hand-written compile-only API stubs for them under src/api/java
     // (wired into the main source set in build.gradle), so no external dependency is needed here.
-
-    // Common dev-env mods (JEI / TOP), mirroring the old includeCommonDevEnvMods behavior
-    if (!(mod_id.equals('jei'))) {
-        // JEI's published jar is SRG-obfuscated like other CurseForge/Maven Forge mods -
-        // modImplementation (Unimined's own built-in, pre-wired mod configuration) is required
-        // instead of plain implementation, otherwise FML's ProxyInjector NPEs on JEI's own
-        // unremapped @SidedProxy field (confirmed via runClient: "mezz.jei.JustEnoughItems" / "proxy").
-        modImplementation 'mezz.jei:jei_1.12.2:4.16.1.302'
-    }
-    if (!(mod_id.equals('theoneprobe'))) {
-        modApi("curse.maven:top-245211:2667280") // TOP 1.4.28
-    }
 
     // Mods with Soft compat but which have no need to be in code, such as isModLoaded() checks and getModItem() recipes.
     // Uncomment any of these to test them in-game.

@@ -263,7 +263,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
      */
     public boolean addRecipe(@NotNull ValidationResult<Recipe> validationResult) {
         validationResult = postValidateRecipe(validationResult);
-        switch (validationResult.getType()) {
+        switch (validationResult.type()) {
             case SKIP -> {
                 return false;
             }
@@ -272,7 +272,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
                 return false;
             }
         }
-        Recipe recipe = validationResult.getResult();
+        Recipe recipe = validationResult.result();
 
         if (recipe.isGroovyRecipe()) {
             this.getGroovyScriptRecipeMap().addScripted(recipe);
@@ -347,8 +347,8 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
      */
     @NotNull
     protected ValidationResult<Recipe> postValidateRecipe(@NotNull ValidationResult<Recipe> validationResult) {
-        EnumValidationResult recipeStatus = validationResult.getType();
-        Recipe recipe = validationResult.getResult();
+        EnumValidationResult recipeStatus = validationResult.type();
+        Recipe recipe = validationResult.result();
         if (recipe.isGroovyRecipe()) {
             return validationResult;
         }

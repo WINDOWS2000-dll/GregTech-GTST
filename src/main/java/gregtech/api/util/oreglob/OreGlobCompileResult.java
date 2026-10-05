@@ -14,14 +14,10 @@ import java.util.Collection;
  * as failure. On failed compilation result, the OreGlob instance provided is expected
  * to match no inputs.
  */
-public final class OreGlobCompileResult {
-
-    private final OreGlob instance;
-    private final Report[] reports;
+public record OreGlobCompileResult(OreGlob instance, OreGlobCompileResult.Report[] reports) {
 
     public OreGlobCompileResult(OreGlob instance, Collection<Report> reports) {
-        this.instance = instance;
-        this.reports = reports.stream().sorted().toArray(Report[]::new);
+        this(instance, reports.stream().sorted().toArray(Report[]::new));
     }
 
     public OreGlob getInstance() {
@@ -39,22 +35,10 @@ public final class OreGlobCompileResult {
         return false;
     }
 
-    public static final class Report implements Comparable<Report> {
-
-        private final String message;
-        private final boolean error;
-        private final int start;
-        private final int len;
+    public record Report(String message, boolean error, int start, int len) implements Comparable<Report> {
 
         public Report(String message, boolean error) {
             this(message, error, -1, 0);
-        }
-
-        public Report(String message, boolean error, int start, int len) {
-            this.message = message;
-            this.error = error;
-            this.start = start;
-            this.len = len;
         }
 
         public String getMessage() {

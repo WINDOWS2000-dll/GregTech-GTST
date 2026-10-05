@@ -902,8 +902,8 @@ public abstract class MetaItem<T extends MetaItem<?>.MetaValueItem> extends Item
                 if (itemComponent instanceof ItemUIFactory itemUIFactory) {
                     this.uiManager = itemUIFactory;
                 }
-                if (itemComponent instanceof BaseFilter) {
-                    this.filterBehavior = (BaseFilter) itemComponent;
+                if (itemComponent instanceof BaseFilter baseFilter) {
+                    this.filterBehavior = baseFilter;
                 }
                 if (itemComponent instanceof IItemColorProvider iItemColorProvider) {
                     this.colorProvider = iItemColorProvider;

@@ -2,7 +2,7 @@ package gregtech.common.covers.filter.oreglob.node;
 
 import org.jetbrains.annotations.NotNull;
 
-class GroupNode extends OreGlobNode {
+final class GroupNode extends OreGlobNode {
 
     final OreGlobNode node;
 

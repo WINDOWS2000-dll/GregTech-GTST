@@ -71,7 +71,7 @@ public class RecipeMapFormingPress extends RecipeMap<SimpleRecipeBuilder> {
                         .inputs(GTUtility.copy(1, itemStack))
                         .outputs(output)
                         .duration(40).EUt(4)
-                        .build().getResult();
+                        .build().result();
             }
             return null;
         }

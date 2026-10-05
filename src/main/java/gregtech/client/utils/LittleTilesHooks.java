@@ -40,18 +40,10 @@ public class LittleTilesHooks {
                 bloom = cubes;
             }
             switch (layer) {
-                case SOLID:
-                    solid = cubes;
-                    break;
-                case CUTOUT_MIPPED:
-                    cutout_mipped = cubes;
-                    break;
-                case CUTOUT:
-                    cutout = cubes;
-                    break;
-                case TRANSLUCENT:
-                    translucent = cubes;
-                    break;
+                case SOLID -> solid = cubes;
+                case CUTOUT_MIPPED -> cutout_mipped = cubes;
+                case CUTOUT -> cutout = cubes;
+                case TRANSLUCENT -> translucent = cubes;
             }
         }
 

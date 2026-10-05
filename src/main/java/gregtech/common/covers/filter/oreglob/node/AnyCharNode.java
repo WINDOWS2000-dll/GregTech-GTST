@@ -2,7 +2,7 @@ package gregtech.common.covers.filter.oreglob.node;
 
 import org.jetbrains.annotations.NotNull;
 
-class AnyCharNode extends OreGlobNode {
+final class AnyCharNode extends OreGlobNode {
 
     int amount;
     boolean more;

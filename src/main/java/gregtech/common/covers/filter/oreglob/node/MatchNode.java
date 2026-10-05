@@ -2,7 +2,7 @@ package gregtech.common.covers.filter.oreglob.node;
 
 import org.jetbrains.annotations.NotNull;
 
-class MatchNode extends OreGlobNode {
+final class MatchNode extends OreGlobNode {
 
     String match;
     boolean ignoreCase;

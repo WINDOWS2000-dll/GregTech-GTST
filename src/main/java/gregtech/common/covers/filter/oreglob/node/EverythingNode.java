@@ -2,7 +2,7 @@ package gregtech.common.covers.filter.oreglob.node;
 
 import org.jetbrains.annotations.NotNull;
 
-class EverythingNode extends OreGlobNode {
+final class EverythingNode extends OreGlobNode {
 
     @Override
     public void visit(NodeVisitor visitor) {

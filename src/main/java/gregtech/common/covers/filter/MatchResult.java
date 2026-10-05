@@ -6,19 +6,10 @@ import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class MatchResult {
+public record MatchResult(boolean matched, Object matchedObject, int filterIndex) {
 
     public static final MatchResult NONE = new MatchResult(false, null, -1);
     public static final MatchResult ANY = new MatchResult(true, null, -1);
-    private final boolean matched;
-    private final Object matchedObject;
-    private final int filterIndex;
-
-    private MatchResult(boolean matched, Object matchedObject, int filterIndex) {
-        this.matched = matched;
-        this.matchedObject = matchedObject;
-        this.filterIndex = filterIndex;
-    }
 
     public boolean isMatched() {
         return matched;

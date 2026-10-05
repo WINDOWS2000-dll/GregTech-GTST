@@ -57,7 +57,7 @@ public class RecipeMapFluidCanner extends RecipeMap<SimpleRecipeBuilder> {
                             .outputs(fluidHandlerItem.getContainer())
                             .fluidOutputs(containerFluid)
                             .duration(Math.max(16, containerFluid.amount / 64)).EUt(4)
-                            .build().getResult();
+                            .build().result();
                 }
 
                 // if we didn't drain anything, try filling container
@@ -75,7 +75,7 @@ public class RecipeMapFluidCanner extends RecipeMap<SimpleRecipeBuilder> {
                                     .fluidInputs(inputFluid)
                                     .outputs(fluidHandlerItem.getContainer())
                                     .duration(Math.max(16, inputFluid.amount / 64)).EUt(4)
-                                    .build().getResult();
+                                    .build().result();
                         }
                     }
                 }

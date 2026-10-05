@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-class BranchNode extends OreGlobNode {
+final class BranchNode extends OreGlobNode {
 
     final BranchType type;
     final List<OreGlobNode> expressions;

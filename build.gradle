@@ -109,6 +109,9 @@ unimined.minecraft {
             if (is_coremod.toBoolean()) {
                 systemProperty("fml.coreMods.load", "${root_package}.${coremod_plugin_class_name}")
             }
+            // MixinBooter's early-loader path for these two configs intermittently fails to read
+            // them from runClient's dev classpath. Cleanroom's own indexed crl.dev.mixin.N system
+            // properties register them through its native path instead, which is reliable.
             systemProperty("crl.dev.mixin.0", "mixins.${mod_id}.forge.json")
             systemProperty("crl.dev.mixin.1", "mixins.${mod_id}.minecraft.json")
             return
@@ -173,11 +176,9 @@ configurations.all {
         force 'com.google.code.gson:gson:2.8.9'
     }
 
+    // asm-debug-all:5.2 (ASM4-era) wins classloading over the modern asm:9.10.1 modules declared
+    // above and crashes Cleanroom's mod discovery (ModClassVisitor) with IllegalArgumentException.
     exclude group: 'org.ow2.asm', module: 'asm-debug-all'
-    exclude group: 'curse.maven', module: 'gregtechceu-557242'
-    exclude group: 'curse.maven', module: 'gregtech-ce-unofficial-557242'
-    exclude group: 'curse.maven', module: 'codechicken-lib-1-8-242818'
-    exclude group: 'curse.maven', module: 'industrial-craft-242638'
 }
 
 repositories {
@@ -235,6 +236,9 @@ sourceSets {
                 property('package', root_package)
             }
         }
+        // Added as plain FileCollection members (not extendsFrom) so Gradle resolves them through
+        // the artifact transform mods { remap(...) } registers below, instead of re-resolving the
+        // raw (SRG-named) jar fresh under the consuming configuration's own attributes.
         compileClasspath += configurations.modApi + configurations.modCompileOnly
         runtimeClasspath += configurations.modApi + configurations.modRuntimeOnly
     }
@@ -539,21 +543,3 @@ def getFile(String path) {
     return project.file(path)
 }
 
-def bannedModTransformDirs = [
-    'remapped_curse/maven/gregtechceu-557242',
-    'remapped_curse/maven/gregtech-ce-unofficial-557242',
-    'remapped_curse/maven/codechicken-lib-1-8-242818',
-    'remapped_curse/maven/industrial-craft-242638',
-]
-tasks.matching { it.name.startsWith('run') || it.name.startsWith('preRun') }.configureEach { t ->
-    t.doFirst {
-        def modTransformDir = project.file('.gradle/unimined/local/modTransform')
-        bannedModTransformDirs.each { rel ->
-            def dir = new File(modTransformDir, rel)
-            if (dir.exists()) {
-                logger.lifecycle("Deleting banned mod transform output: ${dir}")
-                dir.deleteDir()
-            }
-        }
-    }
-}

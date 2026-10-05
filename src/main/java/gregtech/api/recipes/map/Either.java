@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-public abstract class Either<L, R> {
+public abstract sealed class Either<L, R> permits Either.Left, Either.Right {
 
     private static final class Left<L, R> extends Either<L, R> {
 

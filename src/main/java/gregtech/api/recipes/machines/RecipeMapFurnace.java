@@ -44,7 +44,7 @@ public class RecipeMapFurnace extends RecipeMap<SimpleRecipeBuilder> {
                         .inputs(GTUtility.copy(1, input))
                         .outputs(output)
                         .duration(RECIPE_DURATION).EUt(RECIPE_EUT)
-                        .build().getResult();
+                        .build().result();
             }
         }
 
