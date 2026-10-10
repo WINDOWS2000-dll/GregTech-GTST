@@ -136,7 +136,7 @@ public class RecipeMapTest {
                 .inputs(new ItemStack(Blocks.COBBLESTONE, 2))
                 .outputs(new ItemStack(Blocks.STONE))
                 .EUt(1).duration(1);
-        Recipe rec = (Recipe) r.build().getResult();
+        Recipe rec = (Recipe) r.build().result();
 
         MapItemStackIngredient ing0FromGTRecipeInput = new MapItemStackIngredient(
                 rec.getInputs().get(0).getInputStacks()[0], rec.getInputs().get(0));
@@ -159,7 +159,7 @@ public class RecipeMapTest {
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("water"), 1001))
                 .outputs(new ItemStack(Blocks.STONE))
                 .EUt(1).duration(1);
-        Recipe rec = (Recipe) r.build().getResult();
+        Recipe rec = (Recipe) r.build().result();
 
         MapFluidIngredient ing0FromGTRecipeInput = new MapFluidIngredient(rec.getFluidInputs().get(0));
         MapFluidIngredient ing1FromGTRecipeInput = new MapFluidIngredient(rec.getFluidInputs().get(1));
@@ -191,7 +191,7 @@ public class RecipeMapTest {
                 .input("cobblestone", 2)
                 .outputs(new ItemStack(Blocks.STONE))
                 .EUt(1).duration(1);
-        Recipe rec = (Recipe) r.build().getResult();
+        Recipe rec = (Recipe) r.build().result();
 
         MapItemStackIngredient ing0FromGTRecipeInput = new MapItemStackIngredient(
                 rec.getInputs().get(0).getInputStacks()[0], rec.getInputs().get(0));
@@ -214,7 +214,7 @@ public class RecipeMapTest {
                 .outputs(new ItemStack(Blocks.STONE))
                 .EUt(1).duration(1);
 
-        Recipe rec = (Recipe) r.build().getResult();
+        Recipe rec = (Recipe) r.build().result();
 
         // create the MapItemStackIngredient and call hashCode so the hash cached to the "hash" field
 

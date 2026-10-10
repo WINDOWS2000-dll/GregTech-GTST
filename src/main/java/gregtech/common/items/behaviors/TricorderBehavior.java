@@ -387,7 +387,7 @@ public class TricorderBehavior implements IItemBehaviour {
                 }
             }
 
-        } else if (tileEntity instanceof IPipeTile<?, ?> pipeTile) {
+        } else if (tileEntity instanceof IPipeTile<?, ?>pipeTile) {
             // pipes need special name handling
             if (pipeTile.getPipeBlock().getRegistryName() != null) {
                 list.add(new TextComponentTranslation("behavior.tricorder.block_name",

@@ -336,7 +336,7 @@ class RecipeWorkableTest {
         ValidationResult<Recipe> validationResult = map.recipeBuilder()
                 .inputs(new ItemStack(Blocks.COBBLESTONE, 1)).outputs(new ItemStack(Blocks.STONE))
                 .duration(3).EUt(30).build();
-        Recipe recipe = validationResult.getResult();
+        Recipe recipe = validationResult.result();
         map.addRecipe(validationResult);
 
         ItemStackHandler input = new ItemStackHandler(1);

@@ -156,8 +156,18 @@ dependencies {
     compileOnlyApi 'org.jetbrains:annotations:24.1.0'
     annotationProcessor 'org.jetbrains:annotations:24.1.0'
 
+    // Only @Desugar (the annotation type) is used from this - the Jabel javac plugin itself is
+    // never invoked (no -Xplugin:Jabel), so transitive = false is safe and intentional: Jabel's own
+    // runtime deps (byte-buddy-agent etc.) are not needed just to reference the annotation type.
     compileOnly('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') { transitive = false }
     testCompileOnly('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') { transitive = false }
+    // Without a declared testAnnotationProcessor, Gradle has compileTestJava fall back to the full
+    // testCompileClasspath as the javac Plugin-SPI search path, which then includes the Jabel javac
+    // plugin above and crashes javac with NoClassDefFoundError (ByteBuddyAgent, deliberately excluded
+    // via transitive = false - see that comment). Declaring any real, Jabel-free testAnnotationProcessor
+    // dependency - this one is otherwise a no-op, since no test source uses @NotNull/@Nullable in a
+    // way that needs processing - gives javac a dedicated path instead and avoids the fallback.
+    testAnnotationProcessor 'org.jetbrains:annotations:24.1.0'
 
     annotationProcessor 'org.ow2.asm:asm-tree:9.10.1'
     annotationProcessor 'org.ow2.asm:asm-util:9.10.1'
@@ -353,8 +363,13 @@ compileTestJava {
 
 sourceSets {
     test {
-        compileClasspath += sourceSets.main.output
-        runtimeClasspath += sourceSets.main.output
+        // sourceSets.main.output alone is just the compiled .class files - it doesn't carry the
+        // Minecraft/Forge jar (and everything else main.compileClasspath resolves, including the
+        // mod* configurations wired in further up) along with it. Without main.compileClasspath/
+        // runtimeClasspath here too, any test importing net.minecraft.*/net.minecraftforge.* fails
+        // to compile with "package ... does not exist".
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
 }
 
@@ -363,6 +378,20 @@ test {
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion = JavaLanguageVersion.of(25)
     })
+    // Cleanroom's own com.cleanroommc.hackery.ReflectionHackery (triggered transitively by
+    // gregtech.Bootstrap.perform() -> Forge's ObjectHolderRegistry) calls Field.setAccessible() on
+    // java.lang.reflect.Field.modifiers, which JDK 9+'s module system blocks by default with
+    // InaccessibleObjectException unless java.base explicitly opens java.lang.reflect. runClient
+    // gets this for free via Cleanroom/Unimined's own run configuration; the plain `test` task
+    // launches a vanilla JVM and needs it declared explicitly.
+    jvmArgs += ['--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED']
+    // Forge's own ObfuscationReflectionHelper/FMLLaunchHandler.isDeobfuscatedEnvironment() (needed
+    // whenever test code looks up a field/method by its SRG-vs-MCP name depending on environment,
+    // e.g. DummyWorld's World#lightUpdateBlockList de-allocation) delegates to
+    // CleanroomEnvironment.isDev(), which checks for this system property (or
+    // net.minecraftforge.gradle.GradleStart.srg.srg-mcp) being present - Unimined's runClient sets
+    // it, the plain `test` task does not. The value itself is never read, only its presence.
+    systemProperty 'crl.dev.extrapath', ''
     testLogging {
         events TestLogEvent.STARTED, TestLogEvent.PASSED, TestLogEvent.FAILED
         exceptionFormat TestExceptionFormat.FULL

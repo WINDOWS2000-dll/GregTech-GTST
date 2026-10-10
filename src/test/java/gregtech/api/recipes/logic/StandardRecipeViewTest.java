@@ -47,7 +47,7 @@ class StandardRecipeViewTest {
                 .outputs(new ItemStack(Items.GOLD_INGOT))
                 .chancedOutput(new ItemStack(Items.DIAMOND), 10_000, 0)
                 .duration(100).EUt(30)
-                .build().getResult();
+                .build().result();
     }
 
     @Test

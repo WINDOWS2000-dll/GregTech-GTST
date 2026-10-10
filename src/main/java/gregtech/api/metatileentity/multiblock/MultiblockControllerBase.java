@@ -262,7 +262,7 @@ public abstract class MultiblockControllerBase extends MetaTileEntity implements
                 .toArray(IBlockState[]::new))
                         .or(new TraceabilityPredicate(blockWorldState -> {
                             TileEntity tileEntity = blockWorldState.getTileEntity();
-                            if (!(tileEntity instanceof IPipeTile<?, ?> pipeTile)) {
+                            if (!(tileEntity instanceof IPipeTile<?, ?>pipeTile)) {
                                 return false;
                             }
                             return ArrayUtils.contains(frameMaterials, pipeTile.getFrameMaterial());

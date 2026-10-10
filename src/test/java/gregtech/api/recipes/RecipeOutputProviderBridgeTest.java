@@ -44,7 +44,7 @@ class RecipeOutputProviderBridgeTest {
                 .outputs(new ItemStack(Blocks.STONE))
                 .chancedOutput(new ItemStack(Items.GOLD_INGOT), 10_000, 0)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> result = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -58,7 +58,7 @@ class RecipeOutputProviderBridgeTest {
                 .outputs(new ItemStack(Blocks.STONE))
                 .chancedOutput(new ItemStack(Items.GOLD_INGOT), 0, 0)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> result = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -73,7 +73,7 @@ class RecipeOutputProviderBridgeTest {
                 .outputs(new ItemStack(Blocks.STONE))
                 .chancedOutput(new ItemStack(Items.GOLD_INGOT), 10_000, 0)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> bridged = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -86,7 +86,7 @@ class RecipeOutputProviderBridgeTest {
         Recipe recipe = newMap().recipeBuilder()
                 .outputs(new ItemStack(Blocks.STONE, 2))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> result = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 5, Integer.MAX_VALUE);
@@ -102,7 +102,7 @@ class RecipeOutputProviderBridgeTest {
                 .chancedOutput(new ItemStack(Items.DIAMOND), 10_000, 0)
                 .chancedOutputLogic(ChancedOutputLogic.XOR)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> result = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -114,7 +114,7 @@ class RecipeOutputProviderBridgeTest {
     @Test
     void isCachedAcrossCalls() {
         Recipe recipe = newMap().recipeBuilder().outputs(new ItemStack(Blocks.STONE)).duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         assertThat(recipe.getItemOutputProvider(), sameInstance(recipe.getItemOutputProvider()));
     }
@@ -127,7 +127,7 @@ class RecipeOutputProviderBridgeTest {
                 .chancedOutput(new ItemStack(Items.DIAMOND), 10_000, 0)
                 .chancedOutputRollInterpreter(new OverrideRollInterpreter(0, 0))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> result = recipe.getItemOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -144,7 +144,7 @@ class RecipeOutputProviderBridgeTest {
                 .chancedFluidOutput(new FluidStack(FluidRegistry.LAVA, 50), 10_000, 0)
                 .chancedFluidOutputRollInterpreter(new OverrideRollInterpreter(0, 0))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<FluidStack> result = recipe.getFluidOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);
@@ -163,9 +163,9 @@ class RecipeOutputProviderBridgeTest {
                 .outputs(new ItemStack(Blocks.STONE))
                 .chancedOutputRollInterpreter(new OverrideRollInterpreter(10_000, 0))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
-        Recipe copy = new SimpleRecipeBuilder(original, map).build().getResult();
+        Recipe copy = new SimpleRecipeBuilder(original, map).build().result();
 
         assertThat(copy.getItemOutputRollInterpreter(), is(instanceOf(OverrideRollInterpreter.class)));
     }
@@ -176,7 +176,7 @@ class RecipeOutputProviderBridgeTest {
                 .fluidOutputs(new FluidStack(FluidRegistry.WATER, 100))
                 .chancedFluidOutput(new FluidStack(FluidRegistry.LAVA, 50), 10_000, 0)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<FluidStack> result = recipe.getFluidOutputProvider().computeOutputs(Collections.emptyList(),
                 Collections.emptyList(), NO_POWER, 0, 0, 1, Integer.MAX_VALUE);

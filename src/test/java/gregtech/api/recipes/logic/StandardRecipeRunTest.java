@@ -42,7 +42,7 @@ class StandardRecipeRunTest {
                 .outputs(new ItemStack(Items.GOLD_INGOT))
                 .duration(100).EUt(eut);
         if (generating) builder.setGenerating();
-        Recipe recipe = builder.build().getResult();
+        Recipe recipe = builder.build().result();
         List<ItemStack> matchedItems = Arrays.asList(new ItemStack(Items.IRON_INGOT, 2));
         return new StandardRecipeView(recipe, matchedItems, Collections.emptyList(), 1);
     }
@@ -68,7 +68,7 @@ class StandardRecipeRunTest {
                 .inputs(new ItemStack(Items.IRON_INGOT, 2))
                 .outputs(new ItemStack(Items.GOLD_INGOT))
                 .duration(100).EUt(30)
-                .build().getResult();
+                .build().result();
         RecipeView view = new StandardRecipeView(recipe, Arrays.asList(new ItemStack(Items.IRON_INGOT, 2)),
                 Collections.emptyList(), 4);
 

@@ -36,7 +36,7 @@ class TurbineParallelOperatorTest {
                 new FuelRecipeBuilder()).fluidInputs(1).build();
         Fluid fluid = new Fluid("turbine_parallel_test_fuel_" + System.nanoTime(), null, null);
         FluidRegistry.registerFluid(fluid);
-        return map.recipeBuilder().fluidInputs(new FluidStack(fluid, 100)).duration(10).EUt(euT).build().getResult();
+        return map.recipeBuilder().fluidInputs(new FluidStack(fluid, 100)).duration(10).EUt(euT).build().result();
     }
 
     /**

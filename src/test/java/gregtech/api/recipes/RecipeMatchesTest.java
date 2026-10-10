@@ -51,7 +51,7 @@ class RecipeMatchesTest {
         Recipe recipe = newMap().recipeBuilder()
                 .inputs(acceptsEitherIngot, needsGoldIngot)
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> availableInOrder = new ObjectArrayList<>();
         availableInOrder.add(new ItemStack(Items.GOLD_INGOT));
@@ -65,7 +65,7 @@ class RecipeMatchesTest {
         Recipe recipe = newMap().recipeBuilder()
                 .inputs(new GTRecipeItemInput(new ItemStack(Items.IRON_INGOT, 2)))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> inputs = new ObjectArrayList<>();
         inputs.add(new ItemStack(Items.IRON_INGOT, 5));
@@ -79,7 +79,7 @@ class RecipeMatchesTest {
         Recipe recipe = newMap().recipeBuilder()
                 .notConsumable(new ItemStack(Items.IRON_INGOT))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> inputs = new ObjectArrayList<>();
         inputs.add(new ItemStack(Items.IRON_INGOT, 1));
@@ -96,7 +96,7 @@ class RecipeMatchesTest {
                 .inputs(new GTRecipeItemInput(new ItemStack(Items.IRON_INGOT, 4)))
                 .notConsumable(new ItemStack(Items.IRON_INGOT))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> inputs = new ObjectArrayList<>();
         inputs.add(new ItemStack(Items.IRON_INGOT, 4));
@@ -110,7 +110,7 @@ class RecipeMatchesTest {
                 .inputs(new GTRecipeItemInput(new ItemStack(Items.IRON_INGOT, 4)))
                 .notConsumable(new ItemStack(Items.IRON_INGOT))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> inputs = new ObjectArrayList<>();
         inputs.add(new ItemStack(Items.IRON_INGOT, 5)); // one extra beyond what's consumed
@@ -124,7 +124,7 @@ class RecipeMatchesTest {
         Recipe recipe = newMap().recipeBuilder()
                 .inputs(new GTRecipeItemInput(new ItemStack(Items.GOLD_INGOT, 1)))
                 .duration(1).EUt(1)
-                .build().getResult();
+                .build().result();
 
         List<ItemStack> inputs = new ObjectArrayList<>();
         inputs.add(new ItemStack(Items.IRON_INGOT, 5));

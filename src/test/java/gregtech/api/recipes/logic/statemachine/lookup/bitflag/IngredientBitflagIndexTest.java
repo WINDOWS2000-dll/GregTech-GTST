@@ -43,7 +43,7 @@ class IngredientBitflagIndexTest {
     private static Recipe register(RecipeMap<SimpleRecipeBuilder> map, SimpleRecipeBuilder builder) {
         ValidationResult<Recipe> result = builder.build();
         map.addRecipe(result);
-        return result.getResult();
+        return result.result();
     }
 
     @Test

@@ -31,6 +31,8 @@ import net.minecraftforge.fml.common.eventhandler.EventBus;
 import net.minecraftforge.fml.relauncher.CoreModManager;
 import net.minecraftforge.fml.relauncher.Side;
 
+import com.cleanroommc.common.CleanroomEnvironment;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,6 +53,11 @@ public final class Bootstrap {
         if (bootstrapped) {
             return;
         }
+        // Cleanroom's own CleanroomEnvironment.side() throws IllegalStateException until something
+        // calls setSide() - normally done very early by Cleanroom's own launch/bootstrap sequence
+        // (runClient/runServer), which the JUnit test task never goes through. Must happen before
+        // anything below touches FMLLaunchHandler (its <clinit> itself calls CleanroomEnvironment.side()).
+        CleanroomEnvironment.setSide(Side.SERVER);
         try {
             Field deobfuscatedEnvironment = CoreModManager.class.getDeclaredField("deobfuscatedEnvironment");
             deobfuscatedEnvironment.setAccessible(true);

@@ -239,7 +239,7 @@ class MetaTileEntityAssemblyLineTest {
         ConfigHolder.machines.enableResearch = false;
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         // buses in the "wrong" order relative to the recipe's own input order
@@ -254,7 +254,7 @@ class MetaTileEntityAssemblyLineTest {
         ConfigHolder.machines.enableResearch = false;
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         // bus 0 holds input 1's item and vice versa: wrong order
@@ -269,7 +269,7 @@ class MetaTileEntityAssemblyLineTest {
         ConfigHolder.machines.enableResearch = false;
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeParts = Arrays.asList(itemBusPart(new ItemStack(Blocks.IRON_ORE)),
@@ -283,7 +283,7 @@ class MetaTileEntityAssemblyLineTest {
         ConfigHolder.machines.enableResearch = false;
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeParts = Collections.singletonList(itemBusPart(new ItemStack(Blocks.IRON_ORE))); // only 1, needs 2
@@ -305,7 +305,7 @@ class MetaTileEntityAssemblyLineTest {
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE))
                 .fluidInputs(new FluidStack(fluidA, 1000))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeParts = Arrays.asList(itemBusPart(new ItemStack(Blocks.IRON_ORE)), // item order matches
@@ -319,7 +319,7 @@ class MetaTileEntityAssemblyLineTest {
         ConfigHolder.machines.enableResearch = false;
         RecipeMap<AssemblyLineRecipeBuilder> map = newRecipeMap();
         Recipe recipe = map.recipeBuilder().inputs(new ItemStack(Blocks.IRON_ORE), new ItemStack(Blocks.GOLD_ORE))
-                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().getResult();
+                .outputs(new ItemStack(Blocks.STONE)).duration(100).EUt(30).build().result();
 
         TestAssemblyLine al = newHost();
         // mirrors "FIF" per aisle row: a ghost-circuit-capable fluid hatch on both sides of every real bus
@@ -345,7 +345,7 @@ class MetaTileEntityAssemblyLineTest {
         AssemblyLineRecipeBuilder builder = map.recipeBuilder().outputs(new ItemStack(Blocks.STONE))
                 .duration(100).EUt(30);
         builder.applyProperty(ResearchProperty.getInstance(), data);
-        Recipe recipe = builder.build().getResult();
+        Recipe recipe = builder.build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeDataHatches = Collections.singletonList(hatch(false, false));
@@ -363,7 +363,7 @@ class MetaTileEntityAssemblyLineTest {
         AssemblyLineRecipeBuilder builder = map.recipeBuilder().outputs(new ItemStack(Blocks.STONE))
                 .duration(100).EUt(30);
         builder.applyProperty(ResearchProperty.getInstance(), data);
-        Recipe recipe = builder.build().getResult();
+        Recipe recipe = builder.build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeDataHatches = Collections.singletonList(hatch(false, true));
@@ -381,7 +381,7 @@ class MetaTileEntityAssemblyLineTest {
         AssemblyLineRecipeBuilder builder = map.recipeBuilder().outputs(new ItemStack(Blocks.STONE))
                 .duration(100).EUt(30);
         builder.applyProperty(ResearchProperty.getInstance(), data);
-        Recipe recipe = builder.build().getResult();
+        Recipe recipe = builder.build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeDataHatches = Collections.singletonList(hatch(true, false));
@@ -400,7 +400,7 @@ class MetaTileEntityAssemblyLineTest {
         AssemblyLineRecipeBuilder builder = map.recipeBuilder().outputs(new ItemStack(Blocks.STONE))
                 .duration(100).EUt(30);
         builder.applyProperty(ResearchProperty.getInstance(), data);
-        Recipe recipe = builder.build().getResult();
+        Recipe recipe = builder.build().result();
 
         TestAssemblyLine al = newHost();
         al.fakeDataHatches = Collections.emptyList(); // no hatch at all, would fail if the gate were still applied

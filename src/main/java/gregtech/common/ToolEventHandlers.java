@@ -387,7 +387,7 @@ public class ToolEventHandlers {
             rColour = gColour = bColour = 0.2F +
                     (float) Math.sin((float) (System.currentTimeMillis() % (Math.PI * 800)) / 800) / 2;
 
-            if (tile instanceof TileEntityPipeBase<?, ?> tepb) {
+            if (tile instanceof TileEntityPipeBase<?, ?>tepb) {
                 drawGridOverlays(facing, box, face -> tepb.isConnected(face) ||
                         tepb.getCoverableImplementation().getCoverAtSide(face) != null);
             } else if (tile instanceof MetaTileEntityHolder) {
